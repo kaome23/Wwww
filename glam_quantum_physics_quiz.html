@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Гламурный Квант — Физическая викторина с бантиками 🎀</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+
+  :root {
+    --bg-dark: #160512;
+    --bg-panel: rgba(45, 10, 36, 0.72);
+    --neon-pink: #ff1e8a;
+    --hot-pink: #ff69b4;
+    --soft-pink: #ffb6d9;
+    --magenta: #d90467;
+    --gold: #ffd700;
+    --mint: #00f5a0;
+    --danger: #ff3b5c;
+    --glass-border: rgba(255, 105, 180, 0.45);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+  }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: radial-gradient(circle at 20% 20%, #3a092c 0%, #1d0417 50%, #0d010a 100%);
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Floating background bows */
+  .bg-bows {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .bg-bow {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.16;
+    animation: floatBow 14s infinite ease-in-out;
+    filter: drop-shadow(0 0 12px var(--neon-pink));
+  }
+  @keyframes floatBow {
+    0%, 100% { transform: translateY(0) rotate(-10deg) scale(1); }
+    50% { transform: translateY(-35px) rotate(12deg) scale(1.12); }
+  }
+
+  .container {
+    position: relative;
+    z-index: 2;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 18px 22px 40px;
+  }
+
+  /* Header */
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 16px 24px;
+    background: var(--bg-panel);
+    border: 1.5px solid var(--glass-border);
+    border-radius: 24px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 0 30px rgba(255, 30, 138, 0.28);
+    margin-bottom: 20px;
+  }
+
+  .title-block h1 {
+    font-size: clamp(1.5rem, 3vw, 2.3rem);
+    font-weight: 900;
+    letter-spacing: 1px;
+    background: linear-gradient(90deg, #fff, #ff85c0, #ff1e8a, #ffd1e8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 25px rgba(255, 30, 138, 0.5);
+  }
+  .title-block p {
+    font-size: 0.9rem;
+    color: var(--soft-pink);
+    margin-top: 2px;
+  }
+
+  .header-controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 14px;
+    padding: 10px 18px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .btn:active { transform: scale(0.96); }
+
+  .btn-pink {
+    background: linear-gradient(135deg, var(--neon-pink), var(--magenta));
+    color: #fff;
+    box-shadow: 0 4px 18px rgba(255, 30, 138, 0.45);
+  }
+  .btn-pink:hover {
+    box-shadow: 0 6px 25px rgba(255, 30, 138, 0.75);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    background: rgba(255, 105, 180, 0.14);
+    border: 1.5px solid var(--hot-pink);
+    color: #fff;
+  }
+  .btn-outline:hover {
+    background: rgba(255, 105, 180, 0.3);
+  }
+
+  /* Scoreboard - 3 Teams */
+  .teams-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 820px) {
+    .teams-bar { grid-template-columns: 1fr; }
+  }
+
+  .team-card {
+    background: linear-gradient(145deg, rgba(64, 14, 50, 0.85), rgba(32, 6, 25, 0.9));
+    border: 2px solid var(--glass-border);
+    border-radius: 22px;
+    padding: 16px 20px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4), inset 0 0 20px rgba(255, 30, 138, 0.15);
+    transition: transform 0.25s, border-color 0.25s;
+  }
+  .team-card.leader {
+    border-color: var(--gold);
+    box-shadow: 0 0 28px rgba(255, 215, 0, 0.35);
+  }
+  .team-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .team-badge {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: rgba(255, 30, 138, 0.28);
+    color: var(--soft-pink);
+    font-weight: 700;
+  }
+  .team-name-input {
+    background: transparent;
+    border: none;
+    border-bottom: 1.5px dashed rgba(255, 182, 217, 0.4);
+    color: #fff;
+    font-family: inherit;
+    font-size: 1.2rem;
+    font-weight: 800;
+    width: 100%;
+    padding: 4px 2px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .team-name-input:focus {
+    border-bottom-color: var(--neon-pink);
+  }
+  .team-score-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+  }
+  .team-bows {
+    font-size: 2rem;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 0 16px var(--neon-pink);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .quick-adjust {
+    display: flex;
+    gap: 6px;
+  }
+  .mini-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    border: 1px solid var(--hot-pink);
+    background: rgba(255, 30, 138, 0.2);
+    color: #fff;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .mini-btn:hover { background: var(--neon-pink); }
+
+  /* 6 Topics Grid */
+  .board-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  @media (max-width: 960px) {
+    .board-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .board-grid { grid-template-columns: 1fr; }
+  }
+
+  .topic-column {
+    background: var(--bg-panel);
+    border: 1.5px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 18px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .topic-header {
+    text-align: center;
+    padding: 12px 10px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(255, 30, 138, 0.32), rgba(155, 17, 94, 0.35));
+    border: 1px solid rgba(255, 133, 192, 0.45);
+  }
+  .topic-icon {
+    font-size: 1.8rem;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .topic-title {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 0.4px;
+  }
+
+  .q-tiles {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .q-tile {
+    background: linear-gradient(145deg, #3c0a2e, #24041b);
+    border: 1.5px solid rgba(255, 105, 180, 0.45);
+    border-radius: 16px;
+    padding: 18px 10px;
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    box-shadow: 0 4px 14px rgba(255, 30, 138, 0.18);
+  }
+  .q-tile:hover:not(.used) {
+    transform: translateY(-4px) scale(1.03);
+    border-color: #fff;
+    background: linear-gradient(135deg, var(--neon-pink), #9c0850);
+    box-shadow: 0 0 24px rgba(255, 30, 138, 0.7);
+  }
+  .q-tile .tile-level {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--soft-pink);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .q-tile .tile-bow {
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: #fff;
+  }
+  .q-tile.used {
+    opacity: 0.32;
+    cursor: default;
+    border-style: dashed;
+    background: #170311;
+    box-shadow: none;
+  }
+
+  /* Modal Overlay */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(12, 1, 9, 0.86);
+    backdrop-filter: blur(10px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+    overflow-y: auto;
+  }
+  .modal-backdrop.active {
+    display: flex;
+    animation: fadeIn 0.25s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .modal-card {
+    background: linear-gradient(160deg, #340827 0%, #1c0314 100%);
+    border: 2px solid var(--neon-pink);
+    border-radius: 28px;
+    max-width: 960px;
+    width: 100%;
+    padding: 28px;
+    box-shadow: 0 0 55px rgba(255, 30, 138, 0.55);
+    position: relative;
+    max-height: 94vh;
+    overflow-y: auto;
+  }
+
+  .modal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    gap: 10px;
+  }
+  .modal-topic-pill {
+    background: linear-gradient(90deg, var(--neon-pink), var(--magenta));
+    padding: 6px 16px;
+    border-radius: 99px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    box-shadow: 0 0 15px rgba(255, 30, 138, 0.5);
+  }
+  .close-modal {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  .close-modal:hover { background: var(--danger); }
+
+  .question-box {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1.5px solid rgba(255, 133, 192, 0.35);
+    border-radius: 20px;
+    padding: 22px;
+    text-align: center;
+    margin-bottom: 22px;
+  }
+  .question-text {
+    font-size: clamp(1.2rem, 2.3vw, 1.65rem);
+    font-weight: 700;
+    line-height: 1.45;
+    color: #fff;
+  }
+  .question-hint {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: var(--soft-pink);
+    font-style: italic;
+  }
+
+  /* Betting Stage */
+  .stage-label {
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: #ff99cc;
+    margin-bottom: 14px;
+  }
+
+  .bets-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  @media (max-width: 780px) {
+    .bets-grid { grid-template-columns: 1fr; }
+  }
+
+  .bet-card {
+    background: rgba(255, 30, 138, 0.1);
+    border: 1.5px solid rgba(255, 105, 180, 0.45);
+    border-radius: 20px;
+    padding: 16px;
+    text-align: center;
+    transition: 0.2s;
+  }
+  .bet-card.locked {
+    border-color: var(--mint);
+    background: rgba(0, 245, 160, 0.08);
+  }
+  .bet-team-name {
+    font-weight: 800;
+    font-size: 1.05rem;
+    margin-bottom: 4px;
+    color: #fff;
+  }
+  .bet-balance {
+    font-size: 0.85rem;
+    color: var(--soft-pink);
+    margin-bottom: 12px;
+  }
+
+  .bet-input-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .bet-input {
+    width: 110px;
+    text-align: center;
+    font-family: inherit;
+    font-size: 1.35rem;
+    font-weight: 900;
+    padding: 6px 10px;
+    border-radius: 12px;
+    border: 2px solid var(--hot-pink);
+    background: #190312;
+    color: #fff;
+    outline: none;
+  }
+  .bet-presets {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .preset-btn {
+    padding: 5px 9px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    border-radius: 8px;
+    border: 1px solid var(--hot-pink);
+    background: rgba(255, 105, 180, 0.18);
+    color: #fff;
+    cursor: pointer;
+  }
+  .preset-btn:hover:not(:disabled) { background: var(--neon-pink); }
+  .preset-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .lock-bet-btn {
+    width: 100%;
+    padding: 8px;
+    border-radius: 12px;
+    border: none;
+    font-family: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    transition: 0.2s;
+  }
+  .lock-bet-btn.is-locked {
+    background: var(--mint);
+    color: #092418;
+  }
+
+  /* Reveal Curtain & Answer Box */
+  .reveal-action-wrap {
+    text-align: center;
+    margin: 10px 0;
+  }
+  .btn-reveal {
+    font-size: 1.2rem;
+    padding: 16px 34px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #ff1e8a, #ff7eb3, #ff1e8a);
+    background-size: 200% auto;
+    color: #fff;
+    border: 2px solid #fff;
+    box-shadow: 0 0 30px rgba(255, 30, 138, 0.85);
+    animation: shine 2.5s linear infinite;
+  }
+  @keyframes shine {
+    to { background-position: 200% center; }
+  }
+
+  .answer-section {
+    display: none;
+    margin-top: 18px;
+    animation: popAnswer 0.45s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+  }
+  .answer-section.visible {
+    display: block;
+  }
+  @keyframes popAnswer {
+    0% { opacity: 0; transform: scale(0.8) translateY(15px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .answer-card {
+    background: linear-gradient(135deg, rgba(255, 30, 138, 0.35), rgba(74, 10, 56, 0.9));
+    border: 2px solid #ffd1e8;
+    border-radius: 22px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 18px;
+    box-shadow: 0 0 35px rgba(255, 105, 180, 0.5);
+  }
+  .answer-label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #ffd1e8;
+    margin-bottom: 6px;
+  }
+  .answer-main {
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .answer-explain {
+    font-size: 0.98rem;
+    color: #ffe3f1;
+    line-height: 1.45;
+  }
+
+  /* Outcome resolution buttons */
+  .outcome-buttons {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 10px;
+  }
+  .btn-win {
+    flex: 1;
+    padding: 9px 6px;
+    border-radius: 11px;
+    border: none;
+    background: var(--mint);
+    color: #062819;
+    font-weight: 800;
+    cursor: pointer;
+    font-size: 0.85rem;
+  }
+  .btn-lose {
+    flex: 1;
+    padding: 9px 6px;
+    border-radius: 11px;
+    border: none;
+    background: var(--danger);
+    color: #fff;
+    font-weight: 800;
+    cursor: pointer;
+    font-size: 0.85rem;
+  }
+  .btn-win.chosen, .btn-lose.chosen {
+    outline: 3px solid #fff;
+    transform: scale(1.04);
+  }
+  .btn-win.dimmed, .btn-lose.dimmed {
+    opacity: 0.38;
+  }
+
+  .finish-round-wrap {
+    text-align: center;
+    margin-top: 16px;
+  }
+
+  /* Bow Confetti Particle */
+  .bow-particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    font-size: 26px;
+    animation: bowFly 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes bowFly {
+    0% {
+      opacity: 1;
+      transform: translate(0, 0) scale(0.5) rotate(0deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(var(--tx), var(--ty)) scale(1.5) rotate(var(--rot));
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-bows" id="bgBows"></div>
+
+<div class="container">
+  <header>
+    <div class="title-block">
+      <h1>🎀 ГЛАМУРНЫЙ КВАНТ 🎀</h1>
+      <p>Физическая викторина со ставками в розовых бантиках • 6 тем • 3 команды</p>
+    </div>
+    <div class="header-controls">
+      <button class="btn btn-outline" id="soundToggleBtn" onclick="toggleSound()">🔊 Звук: ВКЛ</button>
+      <button class="btn btn-outline" onclick="celebrateWinner()">👑 Финал и Победитель</button>
+      <button class="btn btn-pink" onclick="resetGame()">🔄 Новая игра</button>
+    </div>
+  </header>
+
+  <!-- 3 Teams Scoreboard -->
+  <section class="teams-bar" id="teamsBar"></section>
+
+  <!-- 6 Topics Board -->
+  <main class="board-grid" id="boardGrid"></main>
+</div>
+
+<!-- Question & Betting Modal -->
+<div class="modal-backdrop" id="questionModal">
+  <div class="modal-card">
+    <div class="modal-top">
+      <span class="modal-topic-pill" id="modalTopicPill">Тема • Вопрос</span>
+      <button class="close-modal" onclick="closeModal()" title="Закрыть">✕</button>
+    </div>
+
+    <div class="question-box">
+      <div class="question-text" id="modalQuestionText">Текст вопроса</div>
+      <div class="question-hint" id="modalQuestionHint"></div>
+    </div>
+
+    <div class="stage-label" id="stageLabel">🎀 Шаг 1: Все 3 команды делают ставки бантиками до открытия ответа!</div>
+
+    <div class="bets-grid" id="betsGrid"></div>
+
+    <div class="reveal-action-wrap" id="revealActionWrap">
+      <button class="btn btn-reveal" onclick="revealAnswer()">🎀 Достать ответ! 🎀</button>
+    </div>
+
+    <div class="answer-section" id="answerSection">
+      <div class="answer-card">
+        <div class="answer-label">✨ Правильный ответ ✨</div>
+        <div class="answer-main" id="modalAnswerText">Ответ</div>
+        <div class="answer-explain" id="modalAnswerExplain">Пояснение</div>
+      </div>
+      <div class="finish-round-wrap">
+        <button class="btn btn-pink" style="font-size:1.05rem; padding: 13px 30px;" onclick="applyResultsAndClose()">
+          🎀 Засчитать бантики и вернуться к темам
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== SOUND ENGINE (Web Audio API) ====================
+let soundEnabled = true;
+let audioCtx = null;
+
+function getAudioCtx() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+  return audioCtx;
+}
+
+function playSound(type) {
+  if (!soundEnabled) return;
+  try {
+    const ctx = getAudioCtx();
+    const now = ctx.currentTime;
+
+    if (type === 'click') {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(660, now);
+      osc.frequency.exponentialRampToValueAtTime(990, now + 0.08);
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(now); osc.stop(now + 0.09);
+    }
+    else if (type === 'bet') {
+      // Cute coin/bow sparkle sound
+      [880, 1174.66, 1318.5].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now + i * 0.045);
+        gain.gain.setValueAtTime(0.13, now + i * 0.045);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.045 + 0.14);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now + i * 0.045);
+        osc.stop(now + i * 0.045 + 0.15);
+      });
+    }
+    else if (type === 'open') {
+      const freqs = [523.25, 659.25, 783.99, 1046.5];
+      freqs.forEach((f, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, now + idx * 0.06);
+        gain.gain.setValueAtTime(0.15, now + idx * 0.06);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.25);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now + idx * 0.06);
+        osc.stop(now + idx * 0.06 + 0.26);
+      });
+    }
+    else if (type === 'reveal') {
+      // Drumroll-like rising shimmer + magic chord
+      for (let i = 0; i < 8; i++) {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(300 + i * 75, now + i * 0.045);
+        gain.gain.setValueAtTime(0.12, now + i * 0.045);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.045 + 0.08);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now + i * 0.045);
+        osc.stop(now + i * 0.045 + 0.09);
+      }
+      // Final chord
+      [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach(f => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, now + 0.38);
+        gain.gain.setValueAtTime(0.14, now + 0.38);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 1.05);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now + 0.38);
+        osc.stop(now + 1.06);
+      });
+    }
+    else if (type === 'win') {
+      const notes = [587.33, 739.99, 880, 1174.66];
+      notes.forEach((f, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(f, now + i * 0.07);
+        gain.gain.setValueAtTime(0.18, now + i * 0.07);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.32);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now + i * 0.07);
+        osc.stop(now + i * 0.07 + 0.33);
+      });
+    }
+    else if (type === 'lose') {
+      const notes = [392, 349.23, 293.66];
+      notes.forEach((f, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(f, now + i * 0.11);
+        gain.gain.setValueAtTime(0.08, now + i * 0.11);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.22);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now + i * 0.11);
+        osc.stop(now + i * 0.11 + 0.23);
+      });
+    }
+  } catch (e) {}
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  const btn = document.getElementById('soundToggleBtn');
+  btn.textContent = soundEnabled ? '🔊 Звук: ВКЛ' : '🔇 Звук: ВЫКЛ';
+  if (soundEnabled) playSound('click');
+}
+
+// ==================== BOW CONFETTI EFFECT ====================
+function spawnBows(x, y, count = 22) {
+  const emojis = ['🎀', '💖', '✨', '🌸', '💗'];
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('div');
+    el.className = 'bow-particle';
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 90 + Math.random() * 240;
+    const tx = Math.cos(angle) * dist + 'px';
+    const ty = (Math.sin(angle) * dist - 60) + 'px';
+    const rot = (Math.random() * 540 - 270) + 'deg';
+    el.style.left = x + 'px';
+    el.style.top = y + 'px';
+    el.style.setProperty('--tx', tx);
+    el.style.setProperty('--ty', ty);
+    el.style.setProperty('--rot', rot);
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1650);
+  }
+}
+
+// Background decorative bows
+(function initBgBows() {
+  const container = document.getElementById('bgBows');
+  for (let i = 0; i < 18; i++) {
+    const b = document.createElement('div');
+    b.className = 'bg-bow';
+    b.textContent = '🎀';
+    b.style.left = (Math.random() * 96) + '%';
+    b.style.top = (Math.random() * 94) + '%';
+    b.style.animationDelay = (Math.random() * 8) + 's';
+    b.style.fontSize = (1.3 + Math.random() * 1.6) + 'rem';
+    container.appendChild(b);
+  }
+})();
+
+// ==================== GAME DATA (3 TEAMS & 6 TOPICS) ====================
+const DEFAULT_TEAMS = [
+  { id: 0, name: 'Розовые Фотоны', score: 500 },
+  { id: 1, name: 'Квантовые Кокетки', score: 500 },
+  { id: 2, name: 'Неоновые Гравитоны', score: 500 }
+];
+
+const TOPICS = [
+  {
+    id: 'mech',
+    icon: '👠',
+    title: 'Неоновая Механика',
+    questions: [
+      {
+        level: 'Лайт',
+        q: 'Какая физическая величина измеряется в ньютонах (Н)?',
+        hint: 'Её открыл сэр Исаак, глядя на падающее яблоко.',
+        a: 'Сила (F)',
+        explain: '1 Ньютон — это сила, сообщающая телу массой 1 кг ускорение 1 м/с².'
+      },
+      {
+        level: 'Медиум',
+        q: 'Если увеличить скорость автомобиля в 3 раза, во сколько раз вырастет его кинетическая энергия?',
+        hint: 'Вспомните формулу E = mv² / 2.',
+        a: 'В 9 раз',
+        explain: 'Кинетическая энергия пропорциональна квадрату скорости: 3² = 9.'
+      },
+      {
+        level: 'Хард',
+        q: 'Два шарика разной массы (1 кг и 10 кг) одновременно сбросили с одной высоты в вакууме. Какой упадёт быстрее?',
+        hint: 'Сопротивления воздуха нет!',
+        a: 'Оба упадут одновременно',
+        explain: 'В вакууме ускорение свободного падения g одинаково для всех тел независимо от их массы.'
+      },
+      {
+        level: 'Босс 🎀',
+        q: 'Почему фигуристка начинает вращаться быстрее, когда прижимает руки к телу?',
+        hint: 'Закон сохранения момента...',
+        a: 'Закон сохранения момента импульса',
+        explain: 'При уменьшении радиуса вращения уменьшается момент инерции, поэтому угловая скорость возрастает.'
+      }
+    ]
+  },
+  {
+    id: 'thermo',
+    icon: '🔥',
+    title: 'Термо-Гламур',
+    questions: [
+      {
+        level: 'Лайт',
+        q: 'Чему равен абсолютный ноль по шкале Цельсия (с точностью до целого)?',
+        hint: 'Ниже этой температуры остыть невозможно.',
+        a: '-273 °C (-273,15 °C)',
+        explain: 'При 0 Кельвинов (-273,15 °C) прекращается тепловое движение молекул.'
+      },
+      {
+        level: 'Медиум',
+        q: 'Почему в сильный мороз металлические качели кажутся на ощупь намного холоднее деревянных, хотя их температура одинакова?',
+        hint: 'Дело в скорости отвода тепла от вашей руки.',
+        a: 'У металла намного выше теплопроводность',
+        explain: 'Металл мгновенно забирает тепло от кожи, а дерево — хороший теплоизолятор.'
+      },
+      {
+        level: 'Хард',
+        q: 'Как изменится температура кипения воды, если подняться высоко в горы?',
+        hint: 'Атмосферное давление там ниже.',
+        a: 'Понизится (станет ниже 100 °C)',
+        explain: 'Чем ниже внешнее давление, тем легче пузырькам пара образоваться и покинуть жидкость (на Эвересте вода кипит при ~69 °C).'
+      },
+      {
+        level: 'Босс 🎀',
+        q: 'Какой процесс передачи тепла позволяет Солнцу согревать Землю через пустой космос?',
+        hint: 'Теплопроводность и конвекция в вакууме не работают.',
+        a: 'Тепловое излучение',
+        explain: 'Электромагнитные волны (в основном инфракрасный и видимый свет) переносят энергию даже в вакууме.'
+      }
+    ]
+  },
+  {
+    id: 'electro',
+    icon: '⚡',
+    title: 'Розовый Разряд',
+    questions: [
+      {
+        level: 'Лайт',
+        q: 'Как называется направленное упорядоченное движение заряженных частиц?',
+        hint: 'Он бежит по проводам к вашей лампе.',
+        a: 'Электрический ток',
+        explain: 'В металлах носителями тока выступают свободные электроны.'
+      },
+      {
+        level: 'Медиум',
+        q: 'Если соединить две одинаковые лампочки последовательно, как изменится их общее сопротивление по сравнению с одной лампой?',
+        hint: 'R_общ = R₁ + R₂.',
+        a: 'Увеличится в 2 раза',
+        explain: 'При последовательном соединении сопротивления складываются.'
+      },
+      {
+        level: 'Хард',
+        q: 'Почему птицы спокойно сидят на высоковольтных проводах без изоляции и не получают удар током?',
+        hint: 'Сравните сопротивление тела птицы и участка провода между её лапками.',
+        a: 'Малая разность потенциалов между лапками',
+        explain: 'Расстояние между лапками мало, сопротивление короткого отрезка провода ничтожно, поэтому напряжение на птице безопасно мало.'
+      },
+      {
+        level: 'Босс 🎀',
+        q: 'Какой закон связывает силу тока, напряжение и сопротивление участка цепи?',
+        hint: 'Назван в честь немецкого физика Георга...',
+        a: 'Закон Ома (I = U / R)',
+        explain: 'Сила тока на участке цепи прямо пропорциональна напряжению и обратно пропорциональна сопротивлению.'
+      }
+    ]
+  },
+  {
+    id: 'optics',
+    icon: '💎',
+    title: 'Магия Света',
+    questions: [
+      {
+        level: 'Лайт',
+        q: 'С какой скоростью (в км/с) свет распространяется в вакууме?',
+        hint: 'Самая высокая скорость во Вселенной.',
+        a: '300 000 км/с (3 × 10⁸ м/с)',
+        explain: 'От Солнца до Земли свет долетает примерно за 8 минут 20 секунд.'
+      },
+      {
+        level: 'Медиум',
+        q: 'Почему мы видим розовый бантик именно розовым?',
+        hint: 'Подумайте о поглощении и отражении лучей.',
+        a: 'Он отражает розовые/красно-синие лучи и поглощает остальные',
+        explain: 'Цвет непрозрачного предмета определяется спектром света, который он отражает в наши глаза.'
+      },
+      {
+        level: 'Хард',
+        q: 'Какое оптическое явление объясняет яркий блеск и радужные переливы огранённого бриллианта?',
+        hint: 'Свет «запирается» внутри камня и раскладывается в спектр.',
+        a: 'Полное внутреннее отражение и дисперсия',
+        explain: 'Высокий показатель преломления алмаза (2,42) заставляет лучи многократно отражаться внутри граней.'
+      },
+      {
+        level: 'Босс 🎀',
+        q: 'Какой цвет видимого спектра имеет самую большую длину волны?',
+        hint: 'Он стоит первым в радуге («Каждый...»).',
+        a: 'Красный',
+        explain: 'Длина волны красного света ~620–750 нм, а самая короткая у фиолетового (~380–450 нм).'
+      }
+    ]
+  },
+  {
+    id: 'quantum',
+    icon: '🔮',
+    title: 'Квантовый Шик',
+    questions: [
+      {
+        level: 'Лайт',
+        q: 'Как называется элементарная частица — квант света, не имеющая массы покоя?',
+        hint: 'В честь неё названа первая команда!',
+        a: 'Фотон',
+        explain: 'Фотон всегда движется со скоростью света и проявляет свойства как волны, так и частицы.'
+      },
+      {
+        level: 'Медиум',
+        q: 'Какой мысленный эксперимент с питомцем в коробке иллюстрирует квантовую суперпозицию?',
+        hint: 'Австрийский физик Эрвин...',
+        a: 'Кот Шрёдингера',
+        explain: 'До момента наблюдения система находится в суперпозиции двух состояний одновременно.'
+      },
+      {
+        level: 'Хард',
+        q: 'Какой принцип гласит, что невозможно одновременно абсолютно точно измерить координату и импульс квантовой частицы?',
+        hint: 'Принцип неопределённости...',
+        a: 'Принцип неопределённости Гейзенберга',
+        explain: 'Чем точнее мы знаем положение электрона, тем менее точно можем знать его скорость (импульс).'
+      },
+      {
+        level: 'Босс 🎀',
+        q: 'За открытие какого явления Альберт Эйнштейн получил Нобелевскую премию по физике (а не за теорию относительности)?',
+        hint: 'Выбивание электронов из металла под действием света.',
+        a: 'Закон фотоэффекта',
+        explain: 'В 1921 году Эйнштейну присудили премию за объяснение фотоэлектрического эффекта квантовой природой света.'
+      }
+    ]
+  },
+  {
+    id: 'space',
+    icon: '🪐',
+    title: 'Космо-Дива',
+    questions: [
+      {
+        level: 'Лайт',
+        q: 'Какая планета Солнечной системы обладает самой мощной и заметной системой колец?',
+        hint: 'Шестая планета от Солнца.',
+        a: 'Сатурн',
+        explain: 'Кольца Сатурна состоят преимущественно из миллиардов частиц водяного льда и космической пыли.'
+      },
+      {
+        level: 'Медиум',
+        q: 'Как называется граница вокруг чёрной дыры, пересекнув которую даже свет не может вырваться наружу?',
+        hint: 'Горизонт...',
+        a: 'Горизонт событий',
+        explain: 'На горизонте событий вторая космическая скорость становится равной скорости света.'
+      },
+      {
+        level: 'Хард',
+        q: 'Почему космонавты на МКС находятся в состоянии невесомости, хотя притяжение Земли на орбите почти такое же сильное (~90% от земного)?',
+        hint: 'Подумайте о траектории движения станции.',
+        a: 'Станция находится в состоянии непрерывного свободного падения вокруг Земли',
+        explain: 'МКС движется с первой космической скоростью (~7,66 км/с) и «падает» по кривой, совпадающей с кривизной Земли.'
+      },
+      {
+        level: 'Босс 🎀',
+        q: 'Что измеряется в световых годах — время или расстояние?',
+        hint: 'Будьте внимательны к слову «год»!',
+        a: 'Расстояние',
+        explain: '1 световой год — это расстояние, которое луч света проходит за один земной год (~9,46 триллиона км).'
+      }
+    ]
+  }
+];
+
+// ==================== STATE ====================
+let teams = JSON.parse(JSON.stringify(DEFAULT_TEAMS));
+let usedQuestions = new Set(); // "topicIdx-qIdx"
+let activeRound = null; // { topicIdx, qIdx, bets: [50,50,50], locked: [false,false,false], revealed: false, outcomes: [null, null, null] }
+
+// ==================== RENDERING ====================
+function renderTeams() {
+  const bar = document.getElementById('teamsBar');
+  const maxScore = Math.max(...teams.map(t => t.score));
+  bar.innerHTML = '';
+
+  teams.forEach((team, idx) => {
+    const isLeader = team.score === maxScore && team.score > 0;
+    const card = document.createElement('div');
+    card.className = 'team-card' + (isLeader ? ' leader' : '');
+    card.innerHTML = `
+      <div class="team-card-header">
+        <span class="team-badge">Команда №${idx + 1} ${isLeader ? '👑 Лидер' : ''}</span>
+        <span style="font-size:0.8rem; color:#ff99cc;">✎ имя</span>
+      </div>
+      <input class="team-name-input" type="text" value="${team.name}"
+             onchange="updateTeamName(${idx}, this.value)" />
+      <div class="team-score-row">
+        <div class="team-bows">🎀 <span>${team.score}</span></div>
+        <div class="quick-adjust">
+          <button class="mini-btn" title="-50 бантиков" onclick="adjustScore(${idx}, -50)">-50</button>
+          <button class="mini-btn" title="+50 бантиков" onclick="adjustScore(${idx}, 50)">+50</button>
+        </div>
+      </div>
+    `;
+    bar.appendChild(card);
+  });
+}
+
+function updateTeamName(idx, val) {
+  teams[idx].name = val.trim() || `Команда ${idx + 1}`;
+  renderTeams();
+}
+
+function adjustScore(idx, delta) {
+  teams[idx].score = Math.max(0, teams[idx].score + delta);
+  playSound(delta > 0 ? 'bet' : 'click');
+  renderTeams();
+}
+
+function renderBoard() {
+  const grid = document.getElementById('boardGrid');
+  grid.innerHTML = '';
+
+  TOPICS.forEach((topic, tIdx) => {
+    const col = document.createElement('div');
+    col.className = 'topic-column';
+
+    let tilesHTML = '';
+    topic.questions.forEach((qObj, qIdx) => {
+      const key = `${tIdx}-${qIdx}`;
+      const isUsed = usedQuestions.has(key);
+      tilesHTML += `
+        <div class="q-tile ${isUsed ? 'used' : ''}" onclick="openQuestion(${tIdx}, ${qIdx})">
+          <span class="tile-level">${isUsed ? 'Сыграно' : qObj.level}</span>
+          <span class="tile-bow">${isUsed ? '✓' : '🎀 Ставка'}</span>
+        </div>
+      `;
+    });
+
+    col.innerHTML = `
+      <div class="topic-header">
+        <span class="topic-icon">${topic.icon}</span>
+        <div class="topic-title">${topic.title}</div>
+      </div>
+      <div class="q-tiles">${tilesHTML}</div>
+    `;
+    grid.appendChild(col);
+  });
+}
+
+// ==================== QUESTION & BETTING FLOW ====================
+function openQuestion(tIdx, qIdx) {
+  const key = `${tIdx}-${qIdx}`;
+  if (usedQuestions.has(key)) return;
+
+  playSound('open');
+  const topic = TOPICS[tIdx];
+  const qObj = topic.questions[qIdx];
+
+  activeRound = {
+    topicIdx: tIdx,
+    qIdx: qIdx,
+    bets: teams.map(t => Math.min(50, t.score)),
+    locked: [false, false, false],
+    revealed: false,
+    outcomes: [null, null, null] // 'win' | 'lose' | null
+  };
+
+  document.getElementById('modalTopicPill').textContent = `${topic.icon} ${topic.title} • ${qObj.level}`;
+  document.getElementById('modalQuestionText').textContent = qObj.q;
+  document.getElementById('modalQuestionHint').textContent = `💡 Подсказка: ${qObj.hint}`;
+  document.getElementById('modalAnswerText').textContent = qObj.a;
+  document.getElementById('modalAnswerExplain').textContent = qObj.explain;
+
+  document.getElementById('stageLabel').textContent = '🎀 Шаг 1: Все 3 команды делают ставки бантиками до открытия ответа!';
+  document.getElementById('revealActionWrap').style.display = 'block';
+  document.getElementById('answerSection').classList.remove('visible');
+
+  renderBetsGrid();
+  document.getElementById('questionModal').classList.add('active');
+}
+
+function renderBetsGrid() {
+  const grid = document.getElementById('betsGrid');
+  grid.innerHTML = '';
+
+  teams.forEach((team, idx) => {
+    const betVal = activeRound.bets[idx];
+    const isLocked = activeRound.locked[idx];
+    const revealed = activeRound.revealed;
+    const outcome = activeRound.outcomes[idx];
+
+    const card = document.createElement('div');
+    card.className = 'bet-card' + (isLocked ? ' locked' : '');
+
+    if (!revealed) {
+      card.innerHTML = `
+        <div class="bet-team-name">${team.name}</div>
+        <div class="bet-balance">В банке: <b>${team.score} 🎀</b></div>
+        <div class="bet-input-wrap">
+          <input class="bet-input" type="number" min="0" max="${team.score}" value="${betVal}"
+                 ${isLocked ? 'disabled' : ''}
+                 onchange="setBet(${idx}, this.value)" />
+          <span style="font-size:1.3rem;">🎀</span>
+        </div>
+        <div class="bet-presets">
+          <button class="preset-btn" ${isLocked ? 'disabled' : ''} onclick="changeBet(${idx}, -50)">-50</button>
+          <button class="preset-btn" ${isLocked ? 'disabled' : ''} onclick="changeBet(${idx}, 50)">+50</button>
+          <button class="preset-btn" ${isLocked ? 'disabled' : ''} onclick="setBet(${idx}, Math.floor(${team.score}/2))">50%</button>
+          <button class="preset-btn" ${isLocked ? 'disabled' : ''} onclick="setBet(${idx}, ${team.score})">Ва-банк!</button>
+        </div>
+        <button class="lock-bet-btn ${isLocked ? 'is-locked' : ''}" onclick="toggleLockBet(${idx})">
+          ${isLocked ? '✅ Ставка принята' : '🎀 Зафиксировать ставку'}
+        </button>
+      `;
+    } else {
+      // Answer revealed -> show bet & Win/Lose buttons
+      card.innerHTML = `
+        <div class="bet-team-name">${team.name}</div>
+        <div class="bet-balance">Ставка: <b style="color:#fff; font-size:1.1rem;">${betVal} 🎀</b></div>
+        <div class="outcome-buttons">
+          <button class="btn-win ${outcome === 'win' ? 'chosen' : (outcome === 'lose' ? 'dimmed' : '')}"
+                  onclick="setOutcome(${idx}, 'win')">
+            ✅ Верно (+${betVal})
+          </button>
+          <button class="btn-lose ${outcome === 'lose' ? 'chosen' : (outcome === 'win' ? 'dimmed' : '')}"
+                  onclick="setOutcome(${idx}, 'lose')">
+            ❌ Мимо (-${betVal})
+          </button>
+        </div>
+      `;
+    }
+
+    grid.appendChild(card);
+  });
+}
+
+function setBet(idx, rawVal) {
+  let val = parseInt(rawVal, 10);
+  if (isNaN(val) || val < 0) val = 0;
+  if (val > teams[idx].score) val = teams[idx].score;
+  activeRound.bets[idx] = val;
+  playSound('bet');
+  renderBetsGrid();
+}
+
+function changeBet(idx, delta) {
+  setBet(idx, activeRound.bets[idx] + delta);
+}
+
+function toggleLockBet(idx) {
+  activeRound.locked[idx] = !activeRound.locked[idx];
+  playSound(activeRound.locked[idx] ? 'bet' : 'click');
+  renderBetsGrid();
+}
+
+function revealAnswer() {
+  activeRound.revealed = true;
+  activeRound.locked = [true, true, true];
+  playSound('reveal');
+
+  // Spawn bow confetti from center of screen
+  spawnBows(window.innerWidth / 2, window.innerHeight / 2, 32);
+
+  document.getElementById('stageLabel').textContent = '✨ Шаг 2: Отметьте, какие команды ответили правильно, чтобы начислить бантики!';
+  document.getElementById('revealActionWrap').style.display = 'none';
+  document.getElementById('answerSection').classList.add('visible');
+  renderBetsGrid();
+}
+
+function setOutcome(idx, result) {
+  activeRound.outcomes[idx] = (activeRound.outcomes[idx] === result) ? null : result;
+  if (activeRound.outcomes[idx] === 'win') {
+    playSound('win');
+    spawnBows(window.innerWidth * (0.25 + idx * 0.25), window.innerHeight * 0.65, 16);
+  } else if (activeRound.outcomes[idx] === 'lose') {
+    playSound('lose');
+  } else {
+    playSound('click');
+  }
+  renderBetsGrid();
+}
+
+function applyResultsAndClose() {
+  if (!activeRound) return;
+  teams.forEach((team, idx) => {
+    const bet = activeRound.bets[idx];
+    const outcome = activeRound.outcomes[idx];
+    if (outcome === 'win') {
+      team.score += bet;
+    } else if (outcome === 'lose') {
+      team.score = Math.max(0, team.score - bet);
+    }
+  });
+
+  usedQuestions.add(`${activeRound.topicIdx}-${activeRound.qIdx}`);
+  playSound('bet');
+  closeModal();
+  renderTeams();
+  renderBoard();
+}
+
+function closeModal() {
+  document.getElementById('questionModal').classList.remove('active');
+  activeRound = null;
+}
+
+function celebrateWinner() {
+  playSound('reveal');
+  const sorted = [...teams].sort((a, b) => b.score - a.score);
+  const top = sorted[0];
+  spawnBows(window.innerWidth * 0.3, window.innerHeight * 0.4, 28);
+  spawnBows(window.innerWidth * 0.7, window.innerHeight * 0.4, 28);
+  setTimeout(() => {
+    alert(`👑 ИТОГИ ВИКТОРИНЫ «ГЛАМУРНЫЙ КВАНТ» 👑
+
+` +
+      `🥇 1 место: ${sorted[0].name} — ${sorted[0].score} 🎀
+` +
+      `🥈 2 место: ${sorted[1].name} — ${sorted[1].score} 🎀
+` +
+      `🥉 3 место: ${sorted[2].name} — ${sorted[2].score} 🎀
+
+` +
+      `Поздравляем победителей!`);
+  }, 350);
+}
+
+function resetGame() {
+  if (!confirm('Сбросить все очки и начать викторину заново?')) return;
+  teams = JSON.parse(JSON.stringify(DEFAULT_TEAMS));
+  usedQuestions.clear();
+  playSound('open');
+  renderTeams();
+  renderBoard();
+}
+
+// Init
+renderTeams();
+renderBoard();
+</script>
+</body>
+</html>
